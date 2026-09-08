@@ -35,3 +35,17 @@ The bypass method i used was `-ExecutionPolicy Bypass` along with the regular li
 <img width="958" height="98" alt="image" src="https://github.com/user-attachments/assets/fc41054a-d713-4465-8766-082d7b91826b" />
 
 
+2. Document the 10 vulnerabilities to explain how it elevates privileges 
+
+<img width="592" height="365" alt="image" src="https://github.com/user-attachments/assets/defd9469-0c95-4836-a7c0-4bfbdd781088" />
+
+* Unquoted service path - When a service is created whose executable path, contains spaces and isn't enclosed within quotes. This leads to a vulnerability which allows a user to gain system privileges
+
+
+*  AlwaysInstallElevated - Windows policy setting made to have any user install software packages with full administrator or SYSTEM privileges, however, attackers can use it to bypass controls and have instant system access.
+
+* Creating service with weak permissions windows - This allows low privledged users (users other than admin or without clearence) to modify, hijack, or reconfigure the system.
+
+* Creating service with weak registry permission - 
+
+
