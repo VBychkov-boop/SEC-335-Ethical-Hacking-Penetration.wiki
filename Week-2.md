@@ -44,8 +44,21 @@ The bypass method i used was `-ExecutionPolicy Bypass` along with the regular li
 
 *  AlwaysInstallElevated - Windows policy setting made to have any user install software packages with full administrator or SYSTEM privileges, however, attackers can use it to bypass controls and have instant system access.
 
-* Creating service with weak permissions windows - This allows low privledged users (users other than admin or without clearence) to modify, hijack, or reconfigure the system.
+* Creating service with weak permissions windows - This allows low privileged users (users other than admin or without clearance) to modify, hijack, or reconfigure the system.
 
-* Creating service with weak registry permission - 
+* Creating service with weak registry permission - allows low privileged users to modify the configure and execute malicious code
+
+* DLL Hijacking opportunity -  Loads a Dynamic link Library (DLL) file incorrectly, which allows an unintended library to execute malicious code
+
+* Creating service with missing binary - a technique where an attacker exploits a Windows service that point to an executable file that does not exist.
+
+* Creating writable PATH directory - includes a folder with weak permissions in the systems global environment. 
+
+* Configuring startup folder permissions -  Focuses on how misconfigurations lead lead to privilege escalation and how to secure them
+
+* Creating unattend.xml with credentials - File can be a target because it contains plain-text or poorly encrypted credentials. 
+
+* Creating vulnerable scheduled task - demonstrates how malicious actors gain persistence or execute privilege escalation on a target system.
+
 
 
