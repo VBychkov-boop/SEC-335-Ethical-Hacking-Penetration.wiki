@@ -44,21 +44,39 @@ The bypass method i used was `-ExecutionPolicy Bypass` along with the regular li
 
 *  AlwaysInstallElevated - Windows policy setting made to have any user install software packages with full administrator or SYSTEM privileges, however, attackers can use it to bypass controls and have instant system access.
 
+- https://www.hackingarticles.in/windows-privilege-escalation-unquoted-service-path/
+
 * Creating service with weak permissions windows - This allows low privileged users (users other than admin or without clearance) to modify, hijack, or reconfigure the system.
+
+-  https://www.hackingarticles.in/windows-privilege-escalation-alwaysinstallelevated/
 
 * Creating service with weak registry permission - allows low privileged users to modify the configure and execute malicious code
 
+-  https://attack.mitre.org/techniques/T1543/003/
+
 * DLL Hijacking opportunity -  Loads a Dynamic link Library (DLL) file incorrectly, which allows an unintended library to execute malicious code
+
+- https://attack.mitre.org/techniques/T1574/001/
 
 * Creating service with missing binary - a technique where an attacker exploits a Windows service that point to an executable file that does not exist.
 
+- https://attack.mitre.org/techniques/T1543/003/
+
+
+
 * Creating writable PATH directory - includes a folder with weak permissions in the systems global environment. 
+
+https://attack.mitre.org/techniques/T1574/007/
 
 * Configuring startup folder permissions -  Focuses on how misconfigurations lead lead to privilege escalation and how to secure them
 
+https://attack.mitre.org/techniques/T1547/001/
+
 * Creating unattend.xml with credentials - File can be a target because it contains plain-text or poorly encrypted credentials. 
+
+https://attack.mitre.org/techniques/T1552/001/
 
 * Creating vulnerable scheduled task - demonstrates how malicious actors gain persistence or execute privilege escalation on a target system.
 
-
+https://attack.mitre.org/techniques/T1053/005/
 
