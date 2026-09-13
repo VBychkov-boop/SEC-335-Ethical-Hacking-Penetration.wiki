@@ -80,3 +80,6 @@ https://attack.mitre.org/techniques/T1552/001/
 
 https://attack.mitre.org/techniques/T1053/005/
 
+
+
+[Videos Deliverables](https://drive.google.com/drive/folders/1uq9gJgDs9A2sfhWrK-O2twmJnYIlrMyw)
