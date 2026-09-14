@@ -11,7 +11,7 @@ Use Windows 10 VM. Need standard user and admin access. No special software inst
 # Task 1: LOLBin Identification and Documentation
 
 
-| Binary | Legitimate Purpose | Abuse Method | MIRE ATT&CK ID | Advisory Reference
+| Binary | Legitimate Purpose | Abuse Method | MIRE ATT&CK ID | Advisory Reference |
 | --- | --- | --- |
 | Row 1, Cell 1 | Row 1, Cell 2 | Row 1, Cell 3 |
 | Row 2, Cell 1 | Row 2, Cell 2 | Row 2, Cell 3 |
