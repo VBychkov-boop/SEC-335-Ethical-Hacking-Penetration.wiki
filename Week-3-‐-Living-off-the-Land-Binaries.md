@@ -11,7 +11,7 @@ Use Windows 10 VM. Need standard user and admin access. No special software inst
 # Task 1: LOLBin Identification and Documentation
 
 
-| First Header  | Second Header |
+| Binary (Path)  | Legitimate Purpose | Abuse Method | Mitre Att&ck ID | Advisory Reference
 | ------------- | ------------- |
-| Content Cell  | Content Cell  |
+| wmic.exe C:\Windows\System32\wbem\wmic.exe  | Command-line front end for Windows Management Instrumentatio (WMI) queries and manages local/remote system config, hardware and processes  | A| | 
 | Content Cell  | Content Cell  |
