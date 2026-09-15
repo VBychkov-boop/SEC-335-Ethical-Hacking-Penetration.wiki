@@ -28,3 +28,14 @@ Use Windows 10 VM. Need standard user and admin access. No special software inst
 | `makecab.exe`<br>`C:\Windows\System32\makecab.exe` | Native Cabinet (.cab) compression utility, normally for driver/update packaging | Compresses staged files (e.g., exfiltrated registry hives) into a single archive before moving/exfiltrating | T1560.001 (Archive Collected Data: Archive via Utility) | Both advisories list makecab among the LOTL tools, grouped with archiving/exfil-staging activity |
 | `xcopy.exe`<br>`C:\Windows\System32\xcopy.exe` | Native utility for copying files/directory trees, including over UNC paths | Moves staged or exfiltration-ready files between directories/public/temp folders | T1074 (Data Staged) — commonly paired with T1560 | Both advisories list xcopy; 2023 advisory shows `xcopy C:\windows\temp\hp d:\{REDACTED}` |
 | `comsvcs.dll` (via `rundll32.exe`)<br>`C:\Windows\System32\comsvcs.dll` | Legit COM Services DLL; exported `MiniDump` function intended for diagnostic process memory dumps | Outdated copy placed in a non-standard folder, invoked with the LSASS process ID to dump LSASS memory | T1003.001 (OS Credential Dumping: LSASS Memory) | 2024 advisory describes actors downloading an outdated comsvcs.dll to a non-standard folder and using it with MiniDump against the LSASS PID |
+
+1. Which LOLBin appears in both advisories?
+
+Almost every binary were in both advisories. The 2024 Volt Typhoon advisory builds on cross references the 2023 advisory's. The most heavily documented overlap is the nrdsutil.exe Both of the advisories had documented the same technique of using a "Void Shadow Copy" and then invoking ntdsutil to extract the AD Database, and also the system registry for password cracking. Some other binaries documente d in both is with Powershell, netsh, systeminfo and more.
+
+
+2. Why do state sponsored actors prefer5 LOLBinss over custome malware?
+
+One reason is reduced logging footprints, which many organizations do not enable enhanced logging  like command line, and Powershell logging. So LOTL activity might not be recorded, while custom malware often leaves artifacts
+
+
