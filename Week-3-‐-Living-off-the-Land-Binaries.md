@@ -43,5 +43,16 @@ One reason is reduced logging footprints, which many organizations do not enable
 The term is from the phrase "living off the land", meaning to only using resources available immediately to a person. In cybersecurity context, it means that attackers can use the resources available to them within an OS instead of using custom malware. 
 
 
+## regsvr32.exe 
 
+System Binary Proxy Execution
+
+<img width="501" height="41" alt="image" src="https://github.com/user-attachments/assets/5ae17fd6-465d-4d60-941b-4f14e71b60e9" />
+
+My Script
+
+<img width="637" height="182" alt="image" src="https://github.com/user-attachments/assets/0a37fee9-64a2-4308-bb7d-3e5926f44fea" />
+
+
+The output reveals several things to an attacker, mainly the timestamp. It can tell the attacker the local time zone the victim is it. This can be used to blend in within the companies or organizations regular business hours. 
 
