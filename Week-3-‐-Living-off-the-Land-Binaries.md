@@ -36,6 +36,12 @@ Almost every binary were in both advisories. The 2024 Volt Typhoon advisory buil
 
 2. Why do state sponsored actors prefer5 LOLBinss over custome malware?
 
-One reason is reduced logging footprints, which many organizations do not enable enhanced logging  like command line, and Powershell logging. So LOTL activity might not be recorded, while custom malware often leaves artifacts
+One reason is reduced logging footprints, which many organizations do not enable enhanced logging  like command line, and Powershell logging. So LOTL activity might not be recorded, while custom malware often leaves artifacts. Another reason is that its easier to blend in because LOLBins are pre=installed, making it another reason harder to detect. 
+
+3. What is the living off the land naming convention based on>
+
+The term is from the phrase "living off the land", meaning to only using resources available immediately to a person. In cybersecurity context, it means that attackers can use the resources available to them within an OS instead of using custom malware. 
+
+
 
 
