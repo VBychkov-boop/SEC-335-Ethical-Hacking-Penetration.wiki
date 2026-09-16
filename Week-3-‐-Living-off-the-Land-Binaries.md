@@ -45,7 +45,7 @@ The term is from the phrase "living off the land", meaning to only using resourc
 
 ## regsvr32.exe 
 
-System Binary Proxy Execution
+System Binary Execution
 
 <img width="501" height="41" alt="image" src="https://github.com/user-attachments/assets/5ae17fd6-465d-4d60-941b-4f14e71b60e9" />
 
@@ -55,4 +55,18 @@ My Script
 
 
 The output reveals several things to an attacker, mainly the timestamp. It can tell the attacker the local time zone the victim is it. This can be used to blend in within the companies or organizations regular business hours. 
+
+
+**LOLBin mshta.exe**
+
+MITRE ATT&CJ ID:T128.005 Mshta
+
+<img width="567" height="220" alt="image" src="https://github.com/user-attachments/assets/65a8ba69-bc5a-45cc-9233-828c5b30c03c" />
+
+
+This LOLBin  reveals to an attacker also the victims machines local time and date, similarly regsvr32.exe . mshta.exe is a build in Windows binary thats made to run .hta files. One big reason it evades detection is because it is executing in memory. The script inside the file runs inside the mshta process, and the payload is inside an HTML file.
+
+
+
+
 
