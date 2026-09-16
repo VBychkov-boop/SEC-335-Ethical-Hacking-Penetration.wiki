@@ -124,3 +124,30 @@ MITRE ATT&CK ID: T1059.001
 2. Using `.u .i<oatg< scrobj.dll` , regsvr32 executes a .sct which allows to extract and embded the Script in memory
 
 3. CodeTaskFactory lets attackers embed C# inside an XML file and compile it into memory at runtime. It gives the full .NET Framework without binary touched it.
+
+
+# Task 4
+
+## Task A
+
+My execution of the logs created with Sysmon
+
+
+<img width="996" height="724" alt="image" src="https://github.com/user-attachments/assets/4c8e4238-f772-4e7e-8fa4-ae3c3633aa65" />
+
+<img width="885" height="740" alt="image" src="https://github.com/user-attachments/assets/83ec7186-9420-4bb6-89ab-67c1d2d6ed94" />
+
+
+<img width="817" height="705" alt="image" src="https://github.com/user-attachments/assets/6e824dfa-63b8-46a4-a2c2-923d7174dbbf" />
+
+
+<img width="1073" height="751" alt="image" src="https://github.com/user-attachments/assets/ab696c82-06d6-4b6e-9e69-513640ccec22" />
+
+<img width="919" height="467" alt="image" src="https://github.com/user-attachments/assets/981624f0-739c-4ddf-a567-f458f9a2de1f" />
+
+
+## Task B: Executive Summary
+
+
+
+
