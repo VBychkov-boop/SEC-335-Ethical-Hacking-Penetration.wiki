@@ -57,7 +57,7 @@ My Script
 The output reveals several things to an attacker, mainly the timestamp. It can tell the attacker the local time zone the victim is it. This can be used to blend in within the companies or organizations regular business hours. 
 
 
-**LOLBin mshta.exe**
+## **LOLBin mshta.exe**
 
 MITRE ATT&CJ ID:T128.005 Mshta
 
@@ -67,6 +67,15 @@ MITRE ATT&CJ ID:T128.005 Mshta
 This LOLBin  reveals to an attacker also the victims machines local time and date, similarly regsvr32.exe . mshta.exe is a build in Windows binary thats made to run .hta files. One big reason it evades detection is because it is executing in memory. The script inside the file runs inside the mshta process, and the payload is inside an HTML file.
 
 
+## rundll32.exe
+
+<img width="734" height="535" alt="image" src="https://github.com/user-attachments/assets/95c01ad7-a3f8-48a1-9b69-bbefe7b1ae06" />
 
 
+This is a simple one, it opens the calculator. However for an attacker, it shows that rundl can successfully load a system DLL and use it to spawn an arbitrary process. In a real attack, the calc.exe would be switched for a malicious payload.
+
+
+## certutil.exe
+
+<img width="896" height="211" alt="image" src="https://github.com/user-attachments/assets/cae1c760-b3e3-4df5-8bdf-b72896154760" />
 
