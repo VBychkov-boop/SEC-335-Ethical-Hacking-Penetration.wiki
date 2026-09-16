@@ -75,7 +75,52 @@ This LOLBin  reveals to an attacker also the victims machines local time and dat
 This is a simple one, it opens the calculator. However for an attacker, it shows that rundl can successfully load a system DLL and use it to spawn an arbitrary process. In a real attack, the calc.exe would be switched for a malicious payload.
 
 
-## certutil.exe
+## certutil.exe - Obuscated Files or information
+
+MITRE ATT&CK ID: T1207
 
 <img width="896" height="211" alt="image" src="https://github.com/user-attachments/assets/cae1c760-b3e3-4df5-8bdf-b72896154760" />
 
+<img width="840" height="211" alt="image" src="https://github.com/user-attachments/assets/f71873c1-9872-4e73-adf9-79475333fcf4" />
+
+Ran in cmd instead of PowerShell due to "Access being denied.
+
+This output reveals to an attacker that certutil is useable and functional. It encodes payloads before transfer, and deocoding them after. The wrapper (BEGIN CERTIFICATE) can mean that the malware is encoded to a real certificate, and bypass inspection that would flag it regularly.
+
+It evades detection because the outbound HTTP requests looks like normal, regular routine cert checking. It looks normal to the average person and wouldnt be flagged.
+
+
+## bitsadmin.exe
+
+Command
+<img width="1060" height="75" alt="image" src="https://github.com/user-attachments/assets/f156faa1-2986-441b-9aff-cb60c7917974" />
+
+Output
+
+<img width="1106" height="91" alt="image" src="https://github.com/user-attachments/assets/7af0d85a-b99b-4232-8fb8-dd4c292c6f18" />
+
+
+This output reveals to an attacker that the BITS (Background Intelligent Transfer Service) service is active, and the outbound HTTP is reachable. Mainly also, that the files can be pulled from external servers through the service. They are able to confidently now use this to stage payloads from a remote server using the service.
+
+It evades detection because the traffic is indistinguishable from the regular update downloads, and firewalls usually allowlist it.
+
+MIRTE ATT&CK ID: T1197
+
+## PowerShell.exe
+
+<img width="805" height="659" alt="image" src="https://github.com/user-attachments/assets/edda63bf-5a49-4474-991a-6bad43a5b250" />
+
+
+This shows to an attacker a list of every process running by name, PID and also CPUI usage. It shows things like MsMpEng which shows them that Defender is running. This can help pick out targets for browser credentials.
+
+It evades detect as PowerShell is again, a Microsoft tool that runs normally everyday. The `Get-Process` output can look exactly the same as a regular sysadmin script. 
+
+MITRE ATT&CK ID: T1059.001 
+
+# Task 3 questions
+
+1. bitsadmin.exe , as it handers transfers to the Windows Background Intelligent Transfer Service. It is the same service Windows Updates uses, making it unable to differentiate from regular traffic.
+
+2. Using `.u .i<oatg< scrobj.dll` , regsvr32 executes a .sct which allows to extract and embded the Script in memory
+
+3. CodeTaskFactory lets attackers embed C# inside an XML file and compile it into memory at runtime. It gives the full .NET Framework without binary touched it.
