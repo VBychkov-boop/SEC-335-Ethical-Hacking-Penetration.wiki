@@ -43,6 +43,80 @@ One reason is reduced logging footprints, which many organizations do not enable
 The term is from the phrase "living off the land", meaning to only using resources available immediately to a person. In cybersecurity context, it means that attackers can use the resources available to them within an OS instead of using custom malware. 
 
 
+# Discovery & Reconnaissance LOLBin execution 
+
+## systeminfo
+
+<img width="834" height="753" alt="image" src="https://github.com/user-attachments/assets/0512b956-716a-48ae-b5ef-7f2033b63745" />
+
+
+Command: systeminfo
+
+<img width="834" height="753" alt="image" src="https://github.com/user-attachments/assets/46f0a0fb-4a44-40dc-aa8f-c270479773ee" />
+
+This reveals to an attacker the hosts configuration information, and security vulnerabilities a hacker can use. They could map the system out with this information, an attacker can mapo out the system and articulate an attack that'd be perfect for this build and OS.
+
+
+<img width="1062" height="755" alt="image" src="https://github.com/user-attachments/assets/c98d6d56-4f3b-409d-a199-951233c118d9" />
+
+command: tasklist/v
+
+This reveals to a hacker real time visibility to every process running. It can see what the security software is, like windows defender. 
+
+
+<img width="334" height="62" alt="image" src="https://github.com/user-attachments/assets/d69d87c9-3853-44d7-b188-5d25c9bd4d09" />
+
+command:whoami
+
+This shows to an attacker their permissions and identity on a machine. It reveals the domain and the compuiter name, and username, which can allow the hacker to figure out their target
+
+<img width="854" height="708" alt="image" src="https://github.com/user-attachments/assets/c2f4de0b-c530-4c51-822a-5af96f530ffe" />
+
+command: netstat -ano
+
+This reveals every active network connections, listening ports, and the PID on the machine. It tells them who the machine is able to talk to, what services are exposdsed to the outwowlr world and potentially how to move deeper into the network.
+
+
+<img width="507" height="134" alt="image" src="https://github.com/user-attachments/assets/63c592fb-98ab-4030-976e-a332edb6760e" />
+
+command: ping -n 1
+
+This can test for host availability and test network connectivity while keeping the footprint as small as they can, a normal ping can be flagged- but you only use 1 packet in this command. It could verify and ping 8.8.8.8.
+
+<img width="782" height="124" alt="image" src="https://github.com/user-attachments/assets/ee4cba6b-13dd-4136-a6ee-f42efdc26057" />
+
+command: net group "Domain Admins" /dom
+
+<img width="677" height="474" alt="image" src="https://github.com/user-attachments/assets/83abefa4-8e7c-4bef-a202-24c86a8d9155" />
+<img width="711" height="213" alt="image" src="https://github.com/user-attachments/assets/1ed6cea4-f431-4215-8d9f-662b14fd828a" />
+
+
+This reveals every user account that can hold admin privilege's within a network. Attackers can create a hitlist with this in mind.
+
+command: ipconfig/all
+
+This shows all the information regarding a computers network, and can find neighboring machines through this and ping any neighbors.
+
+# Questions
+
+Which binary revealed the most useful information for lateral movement?
+
+I think that netstat can have the most use here, providing the most useful information to know hat active connections the machine has. Its able to go deeper into the network that way.
+
+Which binary's output would be most suspicious to a defender?
+
+To me the most suspicious would be the net group, because I dont know a real reason an everyday person would be checking who has administrative permissions if they work there.
+
+
+
+Why might a threat actor use wmic.exe instead of PowerShell for system queries?
+
+Powershell relies on Script Block Logging, meaning everything can get flagged in Event Logs. wmic.exe does not feed into the script block logs, which allows attackers to go under the radar on a regular basis.
+
+
+
+
+
 ## regsvr32.exe 
 
 System Binary Execution
@@ -88,6 +162,8 @@ Ran in cmd instead of PowerShell due to "Access being denied.
 This output reveals to an attacker that certutil is useable and functional. It encodes payloads before transfer, and deocoding them after. The wrapper (BEGIN CERTIFICATE) can mean that the malware is encoded to a real certificate, and bypass inspection that would flag it regularly.
 
 It evades detection because the outbound HTTP requests looks like normal, regular routine cert checking. It looks normal to the average person and wouldnt be flagged.
+
+
 
 
 ## bitsadmin.exe
@@ -148,6 +224,8 @@ My execution of the logs created with Sysmon
 
 ## Task B: Executive Summary
 
+Regarding detection, I would focus more on behavioral context than only the file signature. As a system administrator, you should know and memorize even the important normal routines, who is able to administrative tools, and from which endpoints. Look for misuse of services like cerutil to download weird unknown files instead of what it was made for, managing certificates. The biggest defense someone can make against using Endpoint Detection and Response platform, which is setup for in memory detection.
 
+The best way to mitigate LOLBins use is to restrict privilege's and give only enough privilege's to those that need it. This builds a a solid foundation to prevent any damage an attacker is able to do if they can use tools under a compromised account, and go by undetected nonetheless.
 
 
