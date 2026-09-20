@@ -282,4 +282,14 @@ Here, you can see all the information in your own file now within the Kali machi
 
 
 
+# Task 3: Archive Decompression And Verification 
+
+First, we need to download all the download all the arhives onto the Kali server.
+
+You will use the same tactic you did with the path with  the other .txt files
+
+<img width="879" height="242" alt="image" src="https://github.com/user-attachments/assets/c6fc6c75-c4ab-4eeb-8e06-9a6d8f90fb02" />
+
+
+Then in a different
 
