@@ -293,3 +293,8 @@ You will use the same tactic you did with the path with  the other .txt files
 
 [Decompression Files Video ](https://drive.google.com/drive/folders/1vO2UyIyd0oa9Q6PcvkjfkFU73I042juG)
 
+Tech Journal submissions question
+
+* The smallest format was 7-zip, it was only 13 KiB compared to tar which was 300KiB.
+
+* The easiest call based on my experience was tar, because it was only one short command. 
