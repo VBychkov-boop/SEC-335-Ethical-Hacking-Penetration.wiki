@@ -119,3 +119,34 @@ This is able to reveal the OS version, what patch the  machine is on, and hardwa
 <img width="719" height="679" alt="image" src="https://github.com/user-attachments/assets/82cbeecc-2fa1-4119-b544-ef2ff64e5957" />
 
 This shows me running the script, with enum.bat.
+
+
+
+# Additional research
+
+
+1. `wmic qfe list`
+
+Command: `wmic qfe list full`
+
+This command lists all hotfixes are security patches that are installed on the system already, along with the KB numbers and install dates. An attacker could use this information to identify which patches are missing and if the system is outdated, they can match the patch itself to use known weaknesses within the system, and use a working local privledge escalation exploit. 
+
+
+2. `net share`
+
+This command displays all active SMB (Server Messgae Block) shares on the host, including the hidden administrative shares. An attacker could use this to find weak permissions in a system, that can epose sensitive data, or secure a position for movement to other systems on the network.
+
+
+3. `schtasks /query fo LIST /v`
+
+This can show all schedule tasks in verbose(extreme detail) showing the triggers, the account they run as, and the executable path they call. An attacker can use this to look for tasks running as SYSTEM, or an admin account that can point to a file with weak permissions, since replacing that file is a common privledge that file is common privledge escalation technique.
+
+4. `reg query "HKLM\Software\Microsoft\Windows\CurrentVersion\Run"`
+
+This command queries the registry for programs that are configured to run automatically at startup. An attacker is able to use this to check understanding existence persistence mechanism that is on the box, and also to identify a spot where they could add their own entry to keep access after a reboot.
+
+
+5. `driverquery /v` 
+
+This command can list all loaded kernel-mode drivers, along with the versions and file paths. An attacker can use this to check for outdated drivers which can be eploited for privledge escalation.
+
