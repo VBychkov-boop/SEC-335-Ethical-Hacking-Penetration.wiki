@@ -166,3 +166,54 @@ This command can list all loaded kernel-mode drivers, along with the versions an
 
 [Source](https://attack.mitre.org/techniques/T1068/)
 
+
+
+# Compression
+
+Compression used with 7-Zip.
+
+<img width="1069" height="330" alt="image" src="https://github.com/user-attachments/assets/cabe44b1-e0c6-4613-ac1b-954689620b42" />
+
+
+
+**Compressed with tar, with verification.**
+
+<img width="1114" height="256" alt="image" src="https://github.com/user-attachments/assets/c92fa632-9382-4829-bd0b-e4a5fc2608d3" />
+
+**Compressed with Powershell, re-ran for verification.**
+
+<img width="1068" height="268" alt="image" src="https://github.com/user-attachments/assets/b0d5563f-e9b0-451b-93a7-02c05847301b" />
+
+
+
+**Compression with makecab**
+
+This one is a little bit different than the others. First, you need to make a .dff file, for multiple file. I made an `archive.dff` file and also opened it with notepad. 
+
+<img width="808" height="790" alt="image" src="https://github.com/user-attachments/assets/ed9aff61-f2ed-42ab-b6e2-8f4de0e25291" />
+
+
+Since I am new with the makecab, here is all the contents explained.
+
+`.OPTION EXPLICIT`
+
+This tells makecab to only include the files listed underneath.
+
+`.Set CabinetNameTemplate=output_makecab.cab`
+
+This sets the name out of the ouput that `.cab` file will be created.  CabinetNameTemplate is Microsofts term for the output archive filename.
+
+
+`.Set DiskDirectory1=.`
+
+This tells makecab where to put the .cab file.
+
+
+<img width="624" height="219" alt="image" src="https://github.com/user-attachments/assets/ea345395-b662-4980-a98f-d432bc7f7680" />
+
+
+Once saved, run `makecab /f archive.ddf`
+
+DDF- Diamond Directive File. Another form of plain text configuration created by Microsoft.
+
+
