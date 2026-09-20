@@ -36,3 +36,19 @@ Windows provides several native compression tools-
 * PowerShell Compress-ArchiveL Creates a .zip using .NET compression
 
 Third party tools, such as 7-Zip and tar offer addiontal format support and password protection.
+
+
+# Lab Enviornment Setup
+
+Download the command-line version of 7-Zip to your Windows VM
+
+Use the native Windows version of the tar command 
+
+Read the documentation for PowerShell's Compress-Archive cmdlet
+
+Read how to use makecab to create compressed files
+
+Read how to decompress each of the compressed file types you create
+
+# Lab Start
+
