@@ -221,8 +221,64 @@ DDF- Diamond Directive File. Another form of plain text configuration created by
 
 1. Generate a meterpreter payload from your windows VM and don't use port 4444.
 
-<img width="1109" height="203" alt="image" src="https://github.com/user-attachments/assets/fc65af0a-8eff-4126-abd2-8d8812b1515f" />
+File Server
 
+<img width="817" height="225" alt="image" src="https://github.com/user-attachments/assets/dbcaa96e-9bf4-4bc1-93ae-e68d684f9712" />
+
+Here, Python turns Kali into a basic web server that serves whatever files are in the current directory, which is /tmp is this case, over HTTP on port 8080. 
+
+Generating the Payload
+
+<img width="981" height="176" alt="image" src="https://github.com/user-attachments/assets/d142f3e3-8e91-4c98-9bc2-56113625e358" />
+
+
+
+<img width="1109" height="203" alt="image" src="https://github.com/user-attachments/assets/b58b0146-1427-4453-ab9f-690620228282" />
+
+
+Here, I used a meterpreter payload using port 4445 and started a lister. 
+
+On Windows, I downloaded and ran the payload. 
+
+<img width="778" height="100" alt="image" src="https://github.com/user-attachments/assets/3f01ad81-72bd-4472-a212-0799f6ca4476" />
+
+You can see the URLCache command was successfuly completed. Now, you run the payload
+
+<img width="435" height="78" alt="image" src="https://github.com/user-attachments/assets/2c481d6c-9c5e-4255-9b13-e7c15a389b6a" />
+
+There should not be any response in the cmd terminal. However, when you go back to Kali- 
+
+<img width="976" height="114" alt="image" src="https://github.com/user-attachments/assets/86ad1d4b-2d7b-42c9-83f6-4922e98ef38d" />
+
+The "Session 1 opened" shows a successful live session.
+
+
+## Part B
+
+
+Make a file called /tmp/efil.
+
+Download all the files made in the bat file.
+
+
+But first, check what is on the system, and if you have access to it.
+
+<img width="748" height="698" alt="image" src="https://github.com/user-attachments/assets/8a89c286-99c1-4e22-89f1-7c48d711b964" />
+
+
+Once you have confirmed that you can see the files needed, continue to download them.
+
+<img width="1178" height="714" alt="image" src="https://github.com/user-attachments/assets/0d1d4fab-faeb-4b5a-977c-5e15b045407b" />
+
+
+Every download path should be the path to temp, and then into what file you are downloading that information to. Confirm with 
+
+`ls -la /tmp/exfil`
+
+<img width="642" height="284" alt="image" src="https://github.com/user-attachments/assets/97f10f8f-916a-445b-9740-cae0bf767299" />
+
+
+Here, you can see all the information in your own file now within the Kali machine.
 
 
 
