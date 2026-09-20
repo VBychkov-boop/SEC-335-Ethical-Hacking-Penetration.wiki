@@ -217,3 +217,13 @@ Once saved, run `makecab /f archive.ddf`
 DDF- Diamond Directive File. Another form of plain text configuration created by Microsoft.
 
 
+# Task 2: Exfiltration via C2 Channel
+
+1. Generate a meterpreter payload from your windows VM and don't use port 4444.
+
+<img width="1109" height="203" alt="image" src="https://github.com/user-attachments/assets/fc65af0a-8eff-4126-abd2-8d8812b1515f" />
+
+
+
+
+
