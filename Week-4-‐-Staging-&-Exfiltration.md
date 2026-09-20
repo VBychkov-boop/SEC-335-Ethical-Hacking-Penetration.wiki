@@ -52,3 +52,11 @@ Read how to decompress each of the compressed file types you create
 
 # Lab Start
 
+## Task 1: Enumeration (30 points)
+
+
+I had made a .bat file for my script, as I feel it is easier than Powershell scripting.
+
+<img width="836" height="629" alt="image" src="https://github.com/user-attachments/assets/09808619-83b4-4696-88b6-9d27ea131ba5" />
+
+This is my script.
