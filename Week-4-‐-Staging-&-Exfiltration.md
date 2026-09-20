@@ -60,3 +60,62 @@ I had made a .bat file for my script, as I feel it is easier than Powershell scr
 <img width="836" height="629" alt="image" src="https://github.com/user-attachments/assets/09808619-83b4-4696-88b6-9d27ea131ba5" />
 
 This is my script.
+
+All `>` redirects commands into a file. 
+
+1. `whoami /all > C:\temp\01_whoami.txt`
+
+This shows the current user, groups, and privilege's- but also security tokens. Attackers can use this to identify if they got a "hit", like if they had gotten access into an Administrators account, or if they have specific privilege's that others might not have access to.
+
+2. `tasklist > C:\temp\02_processes.txt`
+
+This shows all the running processes. Attackers are able to use this to check and map out any security software or preventions for an operating system, and can also use it to identify high value processes to target for credential dumping, or spot other users/admins active sessions.
+
+3. `netstat -ano > C:\temp\03_netstat.txt`
+
+This shows all open network sockets and connections. This can be useful for attackers to map internal services, see existing lateral connections such as RDP, database ports, but also identify what is actually reachable for an attacker to pivot deeper within a network.
+
+4. `sc query type= service state= all > C:\temp\04_services.txt`
+
+This shows all running services. Attackers can look for vulnerable of misconfigured services, such as weak permissions, or unquoted paths. The misconfigurations can be hijacked for escalate privilege's, and to identify security services worth disabling or evading, with minimal footprint.
+
+
+5. `net user > C:\temp\05_local_users.txt`
+
+This lists all local accounts. This can help attackers build a "hit list" for credential attacks, and use simpler tactics such as brute force. This can also be able to identify service accounts or that are less monitored.
+
+6. `net localgroup > C:\temp\06_local_groups.txt`
+
+This shows all local groups. Attackers use this to see and map out who has what kind or privilege's on a group, and target people based on who is in the group. They will most likely target people with administrative permissions most of all.
+
+7. `net localgroup Administrators > C:\temp\07_admins.txt`
+
+This shows every single administrator within a group, 
+
+8. `ipconfig /all > C:\temp\08_ipconfig.txt`
+
+This shows all internal IP ranges, DNS servers and information, and domain information. Attackers can use this to map the internal network for further scanning and identify the AD environment, and how it is structured.
+
+9. `netsh advfirewall firewall show rule name=all > C:\temp\09_firewall.txt`
+
+This is an important one- it shows firewall rules. Attacks are able to use this to map out what ports are open, and allowed programs that they are able to use for command-and-control or lateral movement without needing to modify firewall rules. This is perfect for an attacker, as modifying firewall rules would be more detectable and leave a bigger footprint.
+
+**Command and control** is the exercise of authority, direction and oversight by a leader or system to direct operations, manage resources and achieve goals.
+
+10. `arp -a > C:\temp\10_arp.txt`
+
+This lists the local ARP cache, which are recently contacted hosts on the subnet. Attackers use this to discover live machines on the network without having to generate a scan for traffic, that IDS could flag/
+
+
+11. `net session > C:\temp\11_smb_sessions.txt`
+
+This would I had trouble with champuser as it needs admin, but regularly, it would show other machines with an active SMB sessions to this host. Attackers can use tit to map lateral movement history and relationships in the network.
+
+12. `systeminfo > C:\temp\12_sysinfo.txt`
+
+This is able to reveal the OS version, what patch the  machine is on, and hardware information. For attackers, they can use it to match the system it is on and use exploits that are documented for local privledge escalations.
+
+
+<img width="719" height="679" alt="image" src="https://github.com/user-attachments/assets/82cbeecc-2fa1-4119-b544-ef2ff64e5957" />
+
+This shows me running the script, with enum.bat.
