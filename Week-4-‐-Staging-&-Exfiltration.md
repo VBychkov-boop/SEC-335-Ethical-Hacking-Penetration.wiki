@@ -298,3 +298,6 @@ Tech Journal submissions question
 * The smallest format was 7-zip, it was only 13 KiB compared to tar which was 300KiB.
 
 * The easiest call based on my experience was tar, because it was only one short command. 
+
+# Task 4
+
