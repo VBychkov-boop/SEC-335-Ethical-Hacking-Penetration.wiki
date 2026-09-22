@@ -331,7 +331,7 @@ This is able to evade detection because HTTP POST traffic on port 8080 is very h
 
 MITRE ATT&CK: T1048.003 — Exfiltration Over Alternative Protocol: Exfiltration Over Unencrypted Non-C2 Protocol
 
-[Video](url)
+[Video](https://drive.google.com/drive/folders/1xAf4xP8KrVmNG_4ff7ChRKBw0Py1NyWZ)
 
 
 
@@ -380,4 +380,7 @@ All Meterpreter traffic is encrypted, so to a network monitor, it looks like an 
 
 MITRE ATT&CK: T1041 — Exfiltration Over C2 Channel
 
-[Video](url)
+[Video](https://drive.google.com/drive/folders/1xAf4xP8KrVmNG_4ff7ChRKBw0Py1NyWZ)
+
+
+
