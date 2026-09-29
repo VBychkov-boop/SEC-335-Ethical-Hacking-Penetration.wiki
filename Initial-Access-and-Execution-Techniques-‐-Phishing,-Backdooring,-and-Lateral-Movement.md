@@ -132,6 +132,13 @@ You will get a normal PuTTY menu. To prove it works normally, you can SSH into t
 
 
 
+Use PuTTY as normal within the victim Windows 10 to show that it is working as normal.
+
+<img width="637" height="387" alt="image" src="https://github.com/user-attachments/assets/89b6aebb-09e8-4641-81a7-8b735553fc72" />
+
+
+
+
 
 
 
