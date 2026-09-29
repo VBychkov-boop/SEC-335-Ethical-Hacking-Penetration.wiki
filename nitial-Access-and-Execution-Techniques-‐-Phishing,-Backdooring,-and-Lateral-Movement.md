@@ -81,3 +81,57 @@ System administrators can configure office with GPO, (Group Policy Object)to dis
 *  Only Allow Signed macros
 
 Require that macros be digitally signed by a trusted publisher, and block all unsigned macros. Unsigned macros can be flagged by Antivirus.
+
+
+# Backdoor an Executable
+
+
+
+## Lab setup
+
+Download PuTTY to use to backdoor.
+
+<img width="686" height="277" alt="image" src="https://github.com/user-attachments/assets/2150e904-3bc9-4c86-948f-d19a8dcdb342" />
+
+
+Start `sudo systemctl start ssh`. This is so you can prove backdoored PuTTY still connects later.
+
+
+
+Build the backdoored exe with msfvenom. The -x flag sets the template, and -k keeps the original app working
+
+<img width="1189" height="72" alt="image" src="https://github.com/user-attachments/assets/405602a4-e96d-4f1f-ac72-721990b240c4" />
+
+<img width="1125" height="137" alt="image" src="https://github.com/user-attachments/assets/7f2a8bf7-771e-4489-9093-4149fc67b06f" />
+
+It will confirm saying that it was saved.
+
+Host it as usual on the web server on port 80.
+
+<img width="702" height="97" alt="image" src="https://github.com/user-attachments/assets/3d8c73a3-6889-4e17-86b8-b358e5b3524a" />
+
+
+
+
+When you go onto your Windows 10 VM, navigate to 10.0.17.67:80/putty_backdoored.exe. It will give you a download, just double click it to have it downloaded.
+
+
+<img width="892" height="232" alt="image" src="https://github.com/user-attachments/assets/df0cbde9-fe2d-44e0-8a8b-bcde1b9eb6fb" />
+
+Once double clicked, a pop up is likely going to ask if you are sure you want to run the file. Choose yes
+
+<img width="463" height="341" alt="image" src="https://github.com/user-attachments/assets/73030f29-2447-4a0e-ace8-54592ec93c1c" />
+
+
+
+<img width="482" height="451" alt="image" src="https://github.com/user-attachments/assets/fb821ad1-5d6f-45ed-879c-246ae163ec1c" />
+
+You will get a normal PuTTY menu. To prove it works normally, you can SSH into the kali server using port 22.
+
+<img width="499" height="454" alt="image" src="https://github.com/user-attachments/assets/069d65a5-ab80-4111-90f0-8d2c36d5f39b" />
+
+
+
+
+
+
