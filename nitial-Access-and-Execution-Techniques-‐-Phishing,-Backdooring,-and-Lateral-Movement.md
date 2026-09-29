@@ -51,6 +51,20 @@ After pasting the code, press the green "run" button shown in the picture. Once 
 This is a successful session. You can use `getuid` or `sysinfo` for confirmation.
 
 
+
+
+
+## How the macro achieves code execution
+
+The macro can be executed by absuing the Word's ability to run VBA automatically when a document is open. When the document opens and macros are eanbled, Word looks for a subroutine named `AutoOpen` and executes it without any more interactions. While the document itself is no exploit, it can weaponize trusted and already built-in Windows scripting component to run a second stafe payload. 
+
+## MITRE ATT&CK Technique IDs
+
+* T1566: Phishing 
+* T1294.002: User Execution: Malicious File
+* T1105: Ingress Tool Transfer
+
+
 Questions
 
 #1: Why is the "AutoOpen" macro name significant?
