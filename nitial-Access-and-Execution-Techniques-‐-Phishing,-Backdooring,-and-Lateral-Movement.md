@@ -42,4 +42,28 @@ Replace the line bolded within the document with your IP and port in use.
 
 
 
+After pasting the code, press the green "run" button shown in the picture. Once successful, a meterpreter session will start.
 
+
+<img width="825" height="285" alt="image" src="https://github.com/user-attachments/assets/f3d787b6-8d68-4691-8585-f04fe48316d6" />
+
+
+This is a successful session. You can use `getuid` or `sysinfo` for confirmation.
+
+
+Questions
+
+#1: Why is the "AutoOpen" macro name significant?
+
+AutoOpen is a reserved macro name in Microsoft Word. Word automatically executes any macro named `AutoOpen` the moment a document is opened, with no menu required for the user. 
+
+
+#2: What defensive measures can organizations implement to block macro-based attacks?
+
+* Disable macros by default
+
+System administrators can configure office with GPO, (Group Policy Object)to disable all macros.
+
+*  Only Allow Signed macros
+
+Require that macros be digitally signed by a trusted publisher, and block all unsigned macros. Unsigned macros can be flagged by Antivirus.
