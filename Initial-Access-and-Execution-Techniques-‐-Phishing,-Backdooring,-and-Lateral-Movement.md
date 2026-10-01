@@ -137,7 +137,7 @@ Use PuTTY as normal within the victim Windows 10 to show that it is working as n
 <img width="637" height="387" alt="image" src="https://github.com/user-attachments/assets/89b6aebb-09e8-4641-81a7-8b735553fc72" />
 
 
-### Credential-Based Lateral Movement with PSExxec
+# Credential-Based Lateral Movement with PSExxec
 
 
 Configure the Windows 10 VM to allow PSExec by adding the required registry key
@@ -194,5 +194,37 @@ Confirmation with common commands
 
 
 
+## Explanation of PSExec and how it achieves lateral movement.
+
+
+The PSExec module authenticates to the target system over SMB using stolen credentials. Once it is authenticated it uploads a service binary to the Admin share, which creates a Windows service pointing to that binary and starts it. Windows services run as NT AUTHORITY\SYSTEM by default, which is why the session had the highest possible privledge level on the Windows machine. The reverse_https technique blends in with normal HTTPS web traffic which is why it makes detection harder.
+
+MITRE ATT&CK Techniques
+
+* T1021.002 - Remote Services: SMB/Windows Admin Shares
+
+* T1078 - Valid accounts
+
+* T1071.001 Application Layer Protocol: Web Porotcols
+
+## Questions
+
+1. Why use reverse_https instead of reverse_tcp?
+
+HTTPS traffic blends with normal web browsing, is encrypted which prevents payload inspections, and avoids the more well known Meterpreter TCP signatures that are usually flags. HTTPS callbacks survive longer in monitored enviornments
+
+
+2. Why is using a non default port important?
+
+The port 4444 is Metasploit's default and is explicitly signature in almost all firewall ruleset. A port such as 8443 is not default and avoid the detection rules and blends in which expected traffic, as 8443 is a common HTTPS alternate port. 
+
+3. Which enumeration command revealed the most valuable information for lateral movement?
+
+`hashdump` revealed the moist information for lateral movement. The hashes it showed can be used in the pass=-the-hash attacks against other systems on the network without making it harder for the attacker. 
+
+
+4. How does getuid confirm the stolen credential attack was successful?
+
+`getuid` returned `NT AUTHORITY\SYSTEM` confirms the attack was successful. Although the output showed system instead of champuser, this is PSExec behavior. It authenticates over SMB using the stolen crednetials, then deploys a service than runs as system.
 
 
