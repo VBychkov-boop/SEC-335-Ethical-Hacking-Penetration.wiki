@@ -137,7 +137,7 @@ Use PuTTY as normal within the victim Windows 10 to show that it is working as n
 <img width="637" height="387" alt="image" src="https://github.com/user-attachments/assets/89b6aebb-09e8-4641-81a7-8b735553fc72" />
 
 
-# Credential-Based Lateral Movement with PSExxec
+# Credential-Based Lateral Movement with PSExec
 
 
 Configure the Windows 10 VM to allow PSExec by adding the required registry key
@@ -205,13 +205,13 @@ MITRE ATT&CK Techniques
 
 * T1078 - Valid accounts
 
-* T1071.001 Application Layer Protocol: Web Porotcols
+* T1071.001 Application Layer Protocol: Web Protocols
 
 ## Questions
 
 1. Why use reverse_https instead of reverse_tcp?
 
-HTTPS traffic blends with normal web browsing, is encrypted which prevents payload inspections, and avoids the more well known Meterpreter TCP signatures that are usually flags. HTTPS callbacks survive longer in monitored enviornments
+HTTPS traffic blends with normal web browsing, is encrypted which prevents payload inspections, and avoids the more well known Meterpreter TCP signatures that are usually flags. HTTPS callbacks survive longer in monitored environments
 
 
 2. Why is using a non default port important?
@@ -225,6 +225,88 @@ The port 4444 is Metasploit's default and is explicitly signature in almost all 
 
 4. How does getuid confirm the stolen credential attack was successful?
 
-`getuid` returned `NT AUTHORITY\SYSTEM` confirms the attack was successful. Although the output showed system instead of champuser, this is PSExec behavior. It authenticates over SMB using the stolen crednetials, then deploys a service than runs as system.
+`getuid` returned `NT AUTHORITY\SYSTEM` confirms the attack was successful. Although the output showed system instead of champuser, this is PSExec behavior. It authenticates over SMB using the stolen credentials, then deploys a service than runs as system.
 
 
+# RDP as Initial Access
+
+
+Head to Windows VM to turn on RDP.
+
+Press Win + R for run, and type `sysdm.cpl` and enter. You will be met with this screen.
+
+<img width="425" height="483" alt="image" src="https://github.com/user-attachments/assets/6183c955-6b24-4a1d-b56d-7f949a9a80bd" />
+
+
+Head to the remote tab.
+
+Hit "Allow remote connections to this computer"
+
+<img width="428" height="484" alt="image" src="https://github.com/user-attachments/assets/53d11cc2-b65a-4a9c-9e3c-d90ecddd63a8" />
+
+
+
+Then hit Apply -> Okay.
+
+Check if port 3389 is listening on port 3389.
+
+<img width="573" height="100" alt="image" src="https://github.com/user-attachments/assets/b55c06c9-00ea-4b6d-8b7e-eafad866b3e6" />
+
+
+Download remmina through the Kali terminal
+
+Open Remmina with just `remmina`
+
+Once open, you'll be met with a new terminal. Press on the + Sign.
+
+<img width="1246" height="674" alt="image" src="https://github.com/user-attachments/assets/3a70b351-d4c4-4063-9317-7f7932d1caf2" />
+
+
+
+Use the IP and credentials to remote into the Windows VM
+
+<img width="771" height="426" alt="image" src="https://github.com/user-attachments/assets/ab620363-7260-42e2-a5de-204d9f590220" />
+
+
+Continue to "connect". Now you will be in the Windows VM successfully. 
+
+<img width="1238" height="750" alt="image" src="https://github.com/user-attachments/assets/ec5ca9d1-e18c-4e31-a232-7f0e086b3ca3" />
+
+
+
+
+
+## How RDP is used for initial access and lateral movement
+
+RDP gives full access to a remote Windows system. Threat actors can use RDP in different ways. For initial access, they can obtain credentials through phishing, credential dumps, and brute force and then authenticate over port 3389 from the internet. Groups such as Scattered Spider have used this technique. For lateral movement, attackers who already have a foothold use harvested internal credentials to RDP between machines inside the network, and move towards higher priority targets. 
+
+MITRE ATT&CK Techniques
+
+* T1021.001  Remote Services: RDP
+
+* T1078 - Valid accounts
+
+* T1133 External Remote services
+
+Questions to answer
+
+1. How does RDP session differ from a MeterPreter session in terms of attacker capabilities?
+
+* RDP gives a full desktop, and the attacker can see and interact with the computer fully as if they are actually there. They can open anything deemed as useful. Meterpreter is a command interface, that can process inject, hashdump, and pivot- but does not have graphical interface. RDP can be used better for situational awareness and manual interaction while Meterpreter is better for more "sneaky" and scripted attacks.
+
+
+2. Why is RDP a preferred method for attackers who want to interact with a graphical environment?
+
+RDP gives the attackers full interactive desktop which is the same what a real user sees. They can use this to access different applications with web portals, database management tools, and more. You can also grab credentials if they are stored within a password manager like Google's ability to remember passwords.
+
+3. What network monitoring indicators would suggest unauthorized RDP access?
+
+One of them would be if a user that usually would not use RDP, like an insider IP, a sales person for example, be using RDP sessions would likely be flagged. Also RDP sessions outside of business hours would likely be flagged and investigated as well. Multiple failed attempts that could be followed with a successful login can be brute force, which would also be flagged.
+
+
+4. How can organizations restrict RDP access to reduce the attack surface?
+
+Disabling RDP on systems that do not need it would be a big way to avoid attacks like this. They can also restrict access with firewall rules so only specific trusted IPs (like a system administrator) would be able to RDP into other work stations. 
+
+
+[All Videos](https://drive.google.com/drive/folders/1AJExhnh_IC-HJW8YXMXrO6Fn7hy33qSI?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
