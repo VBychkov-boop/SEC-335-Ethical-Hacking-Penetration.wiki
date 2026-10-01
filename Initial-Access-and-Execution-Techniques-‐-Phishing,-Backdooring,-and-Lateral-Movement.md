@@ -137,6 +137,60 @@ Use PuTTY as normal within the victim Windows 10 to show that it is working as n
 <img width="637" height="387" alt="image" src="https://github.com/user-attachments/assets/89b6aebb-09e8-4641-81a7-8b735553fc72" />
 
 
+### Credential-Based Lateral Movement with PSExxec
+
+
+Configure the Windows 10 VM to allow PSExec by adding the required registry key
+
+```
+REG ADD HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\Policies\system /v LocalAccountTokenFilterPolicy /t REG_DWORD /d 1 /f
+```
+
+Disable **all** Windows Firewall on the Windows 10 VM.
+
+
+Go to Kali, and set up an msf exploit with psexec this time. 
+
+<img width="748" height="304" alt="image" src="https://github.com/user-attachments/assets/21c80f57-c2ff-4369-be40-6b239bf95652" />
+
+
+This is what your payload should look like. Double check if everything was input correctly with `show options`
+
+
+<img width="1022" height="649" alt="image" src="https://github.com/user-attachments/assets/098aee4a-bed1-4538-aebe-48e2c9c7ca29" />
+
+
+Once you hit run, it will look a little different.
+
+<img width="1036" height="250" alt="image" src="https://github.com/user-attachments/assets/15aa3736-3272-47bc-85fd-0cdb2ebbd30d" />
+
+
+Confirmation with common commands
+
+<img width="766" height="489" alt="image" src="https://github.com/user-attachments/assets/6368640c-42b0-4ff2-8254-b379a6c55ade" />
+
+
+<img width="1061" height="673" alt="image" src="https://github.com/user-attachments/assets/85e419ea-65af-49a3-9f41-d681f3975db2" />
+
+<img width="1127" height="675" alt="image" src="https://github.com/user-attachments/assets/e354d369-9314-4d10-9dfd-d86780c9c69b" />
+
+
+## 5 enumeration commands of my choice
+
+<img width="859" height="637" alt="image" src="https://github.com/user-attachments/assets/9da78a83-41e3-436b-a6dc-5615aebc1060" />
+
+
+<img width="822" height="435" alt="image" src="https://github.com/user-attachments/assets/5ca2c041-9418-43e4-b2ad-f8b3a9ba9e69" />
+
+
+<img width="804" height="99" alt="image" src="https://github.com/user-attachments/assets/3b9adbd5-acfe-4cb1-8f0b-3c82490554ec" />
+
+
+
+<img width="279" height="49" alt="image" src="https://github.com/user-attachments/assets/a194558d-74d5-40ef-aade-81a4d375ca3c" />
+
+
+<img width="450" height="66" alt="image" src="https://github.com/user-attachments/assets/677676cd-6158-49d6-9e4c-dc435b7d7eaa" />
 
 
 
