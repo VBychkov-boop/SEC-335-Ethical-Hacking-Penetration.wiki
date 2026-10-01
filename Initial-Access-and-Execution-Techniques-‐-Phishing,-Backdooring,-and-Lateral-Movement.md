@@ -83,6 +83,8 @@ System administrators can configure office with GPO, (Group Policy Object)to dis
 Require that macros be digitally signed by a trusted publisher, and block all unsigned macros. Unsigned macros can be flagged by Antivirus.
 
 
+[Video](https://drive.google.com/drive/folders/1AJExhnh_IC-HJW8YXMXrO6Fn7hy33qSI?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto)
+
 # Backdoor an Executable
 
 
@@ -135,6 +137,8 @@ You will get a normal PuTTY menu. To prove it works normally, you can SSH into t
 Use PuTTY as normal within the victim Windows 10 to show that it is working as normal.
 
 <img width="637" height="387" alt="image" src="https://github.com/user-attachments/assets/89b6aebb-09e8-4641-81a7-8b735553fc72" />
+
+[Video](https://drive.google.com/drive/folders/1AJExhnh_IC-HJW8YXMXrO6Fn7hy33qSI?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto)
 
 
 # Credential-Based Lateral Movement with PSExec
@@ -228,6 +232,8 @@ The port 4444 is Metasploit's default and is explicitly signature in almost all 
 `getuid` returned `NT AUTHORITY\SYSTEM` confirms the attack was successful. Although the output showed system instead of champuser, this is PSExec behavior. It authenticates over SMB using the stolen credentials, then deploys a service than runs as system.
 
 
+[Video](https://drive.google.com/drive/folders/1AJExhnh_IC-HJW8YXMXrO6Fn7hy33qSI?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto)
+
 # RDP as Initial Access
 
 
@@ -308,5 +314,4 @@ One of them would be if a user that usually would not use RDP, like an insider I
 
 Disabling RDP on systems that do not need it would be a big way to avoid attacks like this. They can also restrict access with firewall rules so only specific trusted IPs (like a system administrator) would be able to RDP into other work stations. 
 
-
-[All Videos](https://drive.google.com/drive/folders/1AJExhnh_IC-HJW8YXMXrO6Fn7hy33qSI?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto
+[Video](https://drive.google.com/drive/folders/1AJExhnh_IC-HJW8YXMXrO6Fn7hy33qSI?dmr=1&ec=wgc-drive-%5Bmodule%5D-goto)
