@@ -40,8 +40,6 @@ Premise: A social engineering attack was simulated in which champuser received a
 **Commands Used:**
 
 
-
-```
 Sub AutoOpen()
     Dim objShell As Object
     Dim objHTTP As Object
