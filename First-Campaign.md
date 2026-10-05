@@ -34,11 +34,11 @@ run
 # Phase 1: Initial Acces
 
 
-Vector: Sphearphising Atttachment (VBA Macro)
+Vector: Spearphishing Attachment (VBA Macro)
 
-Premise: A malicious document disguised as an invoice was delivered to the target user
-
+Premise: A social engineering attack was simulated in which champuser received a malicious Word document posing as a legitimate invoice. The document contained a VBA AutoOpen macro that, upon execution, initiated an HTTP GET request to the C2 server (10.0.17.67:80) to retrieve the RAT payload, saved it to the user's Documents folder, and executed it — establishing a reverse HTTPS Meterpreter session back to the attacker.
 **Commands Used:**
+
 
 
 ```
@@ -92,5 +92,14 @@ ErrHandler:
     MsgBox "ERROR " & Err.Number & ": " & Err.Description, vbCritical
 End Sub
 ``
+
+**Deployment**
+
+
+Open the document:
+
+
+<img width="669" height="528" alt="image" src="https://github.com/user-attachments/assets/38f9a8e5-966e-4d7f-84fd-f391532eb1fe" />
+
 
 
