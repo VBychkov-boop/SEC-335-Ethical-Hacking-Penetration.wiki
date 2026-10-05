@@ -91,15 +91,7 @@ Sub AutoOpen()
 ErrHandler:
     MsgBox "ERROR " & Err.Number & ": " & Err.Description, vbCritical
 End Sub
-``
 
-**Deployment**
-
-
-Open the document:
-
-
-<img width="669" height="528" alt="image" src="https://github.com/user-attachments/assets/38f9a8e5-966e-4d7f-84fd-f391532eb1fe" />
 
 
 
