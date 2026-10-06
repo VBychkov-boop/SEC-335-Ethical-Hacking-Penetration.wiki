@@ -106,6 +106,19 @@ Once done, return to the Kali Machine. Verify a session had started. Run `id` fo
 <img width="1030" height="199" alt="image" src="https://github.com/user-attachments/assets/c472e56d-f4c4-433e-8a28-ae9433bb98ef" />
 
 
+## Phase 2: Host Enumeration and Data Staging
+
+### Meterpreter Modules Executed
+
+| Module | Command | Key Findings |
+| :--- | :--- | :--- |
+| System Information | `sysinfo` | Computer: DESKTOP-64LA2VE, OS: Windows 10 1809 (Build 17763), Architecture: x64 |
+| Current User | `getuid` | Server Username: DESKTOP-64LA2VE\champuser |
+| User Privileges | `getprivs` | Lists privileges available to champuser |
+| Running Processes | `ps` | Lists all
+
+
+
 
 
 
