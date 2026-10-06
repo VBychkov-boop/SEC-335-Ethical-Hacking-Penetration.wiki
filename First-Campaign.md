@@ -1,8 +1,11 @@
 # Penetration Test Report: Acme Corp Internal Network
 
 **Date:** October 5, 2026
+
 **Tester:** Victoria Bychkov
+
 **Target Host:** WS-ACME-042 (Windows 10 Pro)
+
 **Objective:** Validate internal lateral movement and privilege escalation controls.
 
 ## 1. Executive Summary
@@ -112,14 +115,39 @@ Once done, return to the Kali Machine. Verify a session had started. Run `id` fo
 
 | Module | Command | Key Findings |
 | :--- | :--- | :--- |
-| System Information | `sysinfo` | Computer: DESKTOP-64LA2VE, OS: Windows 10 1809 (Build 17763), Architecture: x64 |
-| Current User | `getuid` | Server Username: DESKTOP-64LA2VE\champuser |
+| System Information | `sysinfo` | The computer is DESKTOP-64LA2VE, The operating system is Windows 10 1809 (Build 17763), Architecture: x64 |
+| Current User | `getuid` | The server username is DESKTOP-64LA2VE\champuser |
 | User Privileges | `getprivs` | Lists privileges available to champuser |
-| Running Processes | `ps` | Lists all
+| Running Processes | `ps` |Lists privileges available to champuser |
+| Running Processes | `ps` | Lists all running processes and their owners |
+| Network Configuration | `ipconfig` | Network interfaces and IP addresses |
+
+
+`sysinfo`
+
+<img width="676" height="133" alt="image" src="https://github.com/user-attachments/assets/48ef650e-be24-40c4-9846-3de4a845cb65" />
 
 
 
+`getuid`
 
+<img width="481" height="34" alt="image" src="https://github.com/user-attachments/assets/73d00269-667f-4748-9d8d-ffd3df1b25ff" />
+
+
+`getprivs`
+
+<img width="617" height="496" alt="image" src="https://github.com/user-attachments/assets/5955623d-6eab-4505-8b7a-19c0a686118e" />
+
+
+
+`ps`
+
+<img width="1144" height="681" alt="image" src="https://github.com/user-attachments/assets/b912b1a7-a798-44e7-8ac3-7825d8664789" />
+
+
+`ipconfig`
+
+<img width="692" height="328" alt="image" src="https://github.com/user-attachments/assets/5f2c4ee3-b2df-4b9c-96ad-e3df720d6356" />
 
 
 
