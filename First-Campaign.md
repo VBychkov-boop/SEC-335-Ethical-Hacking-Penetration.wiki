@@ -221,4 +221,62 @@ cat 01_whoami.txt
 
 
 
+## Phase 4: Local Privilege Escalation (LPE)
 
+### Vulnerability Scanning
+The `post/windows/gather/win_privs` Meterpreter module was used to enumerate the 
+current user's privileges and security context. This revealed that champuser was a 
+member of the local Administrators group with UAC disabled, making Named Pipe 
+Impersonation a viable escalation path.
+
+### Technical Analysis
+
+**Vulnerability:** Named Pipe Impersonation (Meterpreter `getsystem` Technique 1)
+
+**CVE Identifier:** No specific CVE — this is an abuse of a legitimate Windows 
+feature (Named Pipes) combined with misconfigured local security policy (UAC disabled, 
+user in Administrators group).
+
+**Root Cause:** The weakness stems from two misconfigurations identified during 
+Phase 2 enumeration:
+1. champuser was placed in the local Administrators group
+2. UAC (User Account Control) was disabled on the host
+
+This means there is no elevation prompt barrier between a standard admin token and 
+a SYSTEM-level token.
+
+**Exploit Mechanism:** Meterpreter's `getsystem` technique 1 works by creating a 
+named pipe and impersonating the SYSTEM token when a SYSTEM process connects to it. 
+With UAC disabled and the user already in the Administrators group, no security 
+boundary prevented this impersonation from succeeding.
+
+### Link to Phase 2 Enumeration
+The `post/windows/gather/win_privs` module run during Phase 2 revealed:
+
+- `Is Admin: True` — champuser is in the local Administrators group
+
+- `UAC Enabled: False` — no UAC barrier to token impersonation
+
+- `Is System: False` — confirmed escalation was still needed
+
+These findings directly informed the selection of `getsystem` as the escalation 
+vector, as UAC bypass techniques were unnecessary.
+
+### Exploitation
+```bash
+meterpreter > getsystem
+...got system via technique 1 (Named Pipe Impersonation (In Memory/Admin)).
+
+meterpreter > getuid
+Server username: NT AUTHORITY\SYSTEM
+```
+
+### Verification on Target
+*(Insert getuid screenshot here)*
+
+### Verification on C2 (vssadmin)
+```cmd
+wmic shadowcopy call create Volume='C:\'
+vssadmin list shadows
+```
+*(Insert vssadmin screenshot here)*
