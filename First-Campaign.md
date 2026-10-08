@@ -272,11 +272,13 @@ Server username: NT AUTHORITY\SYSTEM
 ```
 
 ### Verification on Target
-*(Insert getuid screenshot here)*
+
+<img width="410" height="35" alt="image" src="https://github.com/user-attachments/assets/88115d03-822b-4eea-b2f4-c8bb8fd0df63" />
+
 
 ### Verification on C2 (vssadmin)
 ```cmd
 wmic shadowcopy call create Volume='C:\'
 vssadmin list shadows
 ```
-*(Insert vssadmin screenshot here)*
+<img width="915" height="500" alt="image" src="https://github.com/user-attachments/assets/a5158062-f6d4-442c-a1ea-e49fa78ca784" />
