@@ -259,8 +259,12 @@ The `post/windows/gather/win_privs` module run during Phase 2 revealed:
 
 - `Is System: False` — confirmed escalation was still needed
 
-These findings directly informed the selection of `getsystem` as the escalation 
-vector, as UAC bypass techniques were unnecessary.
+These findings directly informed of `getsystem` as the escalation 
+vector.
+
+
+<img width="1064" height="598" alt="image" src="https://github.com/user-attachments/assets/b2481ba4-e02a-4389-8f4c-f493047105e6" />
+
 
 ### Exploitation
 ```bash
