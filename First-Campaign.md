@@ -286,3 +286,38 @@ wmic shadowcopy call create Volume='C:\'
 vssadmin list shadows
 ```
 <img width="915" height="500" alt="image" src="https://github.com/user-attachments/assets/a5158062-f6d4-442c-a1ea-e49fa78ca784" />
+
+
+## Phase 5: Log Analysis and Detection Evasion Review
+
+### Sysmon Event ID 1 Findings
+
+| Timestamp | Process Name | Parent Process | Command Line |
+| :--- | :--- | :--- | :--- |
+| 2026-10-08 18:12:17.814 | `WINWORD.EXE` | `explorer.exe` | `WINWORD.EXE /n "C:\Users\champuser\Desktop\Invoice.docm.docx" /o ""` |
+| 2026-10-08 18:12:17.835 | `cmd.exe` | `WINWORD.EXE` | `cmd.exe /c "C:\Users\champuser\Documents\launcher.exe"` |
+| 2026-10-08 18:12:17.906 | `launcher.exe` | `cmd.exe` | `C:\Users\champuser\Documents\launcher.exe` |
+| 2026-10-08 18:13:35.375 | `cmd.exe` | `WINWORD.EXE` | `cmd.exe /c "C:\Users\champuser\Documents\launcher.exe"` |
+| 2026-10-08 18:13:35.457 | `launcher.exe` | `cmd.exe` | `C:\Users\champuser\Documents\launcher.exe` |
+| 2026-10-08 18:13:43.272 | `cmd.exe` | `launcher.exe` | `C:\Windows\system32\cmd.exe` |
+| 2026-10-08 18:15:42.760 | `cmd.exe` | `-` | `C:\Windows\system32\cmd.exe` |
+
+### Analysis
+
+**Likely Detected:**
+- `WINWORD.EXE` spawning `cmd.exe` (18:12:17) — this is a well-known IOC and would trigger standard Sigma rules for Office macro abuse. Any EDR with basic rules would flag this immediately.
+- `cmd.exe` executing `launcher.exe` from the Documents folder — executing an unsigned binary from a user writable directory is highly suspicious and would trigger behavioral detection rules.
+- `launcher.exe` spawning `cmd.exe` (18:13:43) — a RAT spawning a shell is a classic indicator and would be flagged by most EDR solutions.
+
+**Likely Undetected:**
+- The SMB exfiltration via `net use` and `copy` commands did not appear in these logs, suggesting it may not have been captured by Sysmon's process creation rules alone — network-level monitoring would be required to detect it.
+- The `getsystem` Named Pipe Impersonation technique runs in memory and does not create a new process visible in Event ID 1 logs, making it harder to detect without memory scanning.
+
+### Detection Improvement Suggestions
+
+**Improvement 1 — Reduce Detection of Office Macro Execution:**
+Implementing a macro that uses `WScript.Shell` or COM objects instead of directly spawning `cmd.exe` from `WINWORD.EXE` would reduce the likelihood of triggering standard Office child process Sigma rules.
+
+**Improvement 2 — Improve Detection Logic:**
+Organizations should implement Sigma rule [proc_creation_win_office_shell](https://github.com/SigmaHQ/sigma) which specifically detects Office applications spawning command interpreters, and supplement it with file creation monitoring for unsigned executables written to user-writable directories.
+
