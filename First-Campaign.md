@@ -319,5 +319,9 @@ vssadmin list shadows
 Implementing a macro that uses `WScript.Shell` or COM objects instead of directly spawning `cmd.exe` from `WINWORD.EXE` would reduce the likelihood of triggering standard Office child process Sigma rules.
 
 **Improvement 2 — Improve Detection Logic:**
-Organizations should implement Sigma rule [proc_creation_win_office_shell](https://github.com/SigmaHQ/sigma) which specifically detects Office applications spawning command interpreters, and supplement it with file creation monitoring for unsigned executables written to user-writable directories.
+Organizations should implement Sigma rule proc_creation_win_office_shell which specifically detects Office applications spawning command interpreters, and supplement it with file creation monitoring for unsigned executables written to user-writable directories. Sigma Rule is an open source format used to write platform-agnostic threat detection log signatures. This will prevent any Macro attacks like this one.
 
+
+Recommendations
+
+Since this all started with the word document being opened, I would start by securing Macros from any start of this if I were a system administrator. Running the Sigma's rule would have been a really good to start off with. 
