@@ -34,7 +34,7 @@ run
 ```
 <img width="824" height="203" alt="image" src="https://github.com/user-attachments/assets/38a581a8-8808-44d5-967c-5c90911364a8" />
 
-# Phase 1: Initial Acces
+# Phase 1: Initial Access
 
 
 Vector: Spearphishing Attachment (VBA Macro)
