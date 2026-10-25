@@ -50,4 +50,37 @@ EOF
 
 ` ls `la /tmp/rootshell`
 
-Spawn the root shell and then continue to 
+Spawn the root shell and then continue to spawn the root shell:
+
+`/tmp/rootshell -p`
+`id`
+
+<img width="811" height="94" alt="image" src="https://github.com/user-attachments/assets/842d1903-c0d5-43a9-83e7-d583e28c100c" />
+
+# V2 Sudo Wildcard
+
+## Vulnerability
+
+Sudo rule allows arbitrary command execution via `find -exec`
+
+Steps
+
+List the tools directory to find a valid path
+
+`ls /opt/lab/tools/`
+
+Use `find -exec` tp spawn the root shell
+
+
+Keep checking every minute with `ls -la /tmp/rootshell` to check the timestamp to run
+
+
+<img width="596" height="88" alt="image" src="https://github.com/user-attachments/assets/8a7766a3-f872-437a-9852-a2882f0598bf" />
+
+
+
+
+
+
+
+
