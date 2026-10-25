@@ -2,6 +2,18 @@
 
 Manual enumeration before any exploitations. 
 
+## Linpeas
+
+
+`wget -q -O /tmp/linpeas.sh https://github.com/peass-ng/PEASS-ng/releases/latest/download/linpeas.sh && bash /tmp/linpeas.sh`
+
+This is to download the linpeas.sh files
+
+<img width="1266" height="704" alt="image" src="https://github.com/user-attachments/assets/7164bf63-1f0f-4988-b3e6-d132bb3542ba" />
+
+
+
+
 **Commands ran**
 
 To check user
