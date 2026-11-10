@@ -58,3 +58,5 @@ This reveals the full software stack running on the host, like web servers, data
 Command: `cat /etc/passwd`
 
 <img width="522" height="331" alt="image" src="https://github.com/user-attachments/assets/73b59f43-e8f4-4f41-b38d-7d889624f893" />
+
+What it reveals: The output reveals to the attacker records per account, so accounts with UID 0 beyond root are red flags. There are also accounts whose shell field is `/bin/bash` or `/bin/sh` which are interactive, but accounts that are `/sbin/nologin` or `/bin/false` 
