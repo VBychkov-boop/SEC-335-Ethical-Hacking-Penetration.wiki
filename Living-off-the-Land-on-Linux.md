@@ -53,3 +53,8 @@ This reveals the full software stack running on the host, like web servers, data
 
 
 
+## 5. All Local users 
+
+Command: `cat /etc/passwd`
+
+<img width="522" height="331" alt="image" src="https://github.com/user-attachments/assets/73b59f43-e8f4-4f41-b38d-7d889624f893" />
