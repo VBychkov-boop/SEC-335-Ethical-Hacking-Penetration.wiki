@@ -59,4 +59,17 @@ Command: `cat /etc/passwd`
 
 <img width="522" height="331" alt="image" src="https://github.com/user-attachments/assets/73b59f43-e8f4-4f41-b38d-7d889624f893" />
 
-What it reveals: The output reveals to the attacker records per account, so accounts with UID 0 beyond root are red flags. There are also accounts whose shell field is `/bin/bash` or `/bin/sh` which are interactive, but accounts that are `/sbin/nologin` or `/bin/false` 
+What it reveals: The output reveals to the attacker records per account, so accounts with UID 0 beyond root are red flags. There are also accounts whose shell field is `/bin/bash` or `/bin/sh` which are interactive, but accounts that are `/sbin/nologin` or `/bin/false` are service accounts that can not be directory logged into. The Home Directory paths can tell attackers where sensitive data is stored, such as SSH keys, configurations, and history files.
+
+[MITRE ATT&CK: T1087.001](https://attack.mitre.org/techniques/T1087/)
+
+
+
+## 6. All Local groups
+
+Command `cat /etc/group` 
+
+<img width="532" height="556" alt="image" src="https://github.com/user-attachments/assets/765693d6-3eee-48c3-9639-9cee99bc5d40" />
+
+
+What it reveals: `/etc/group` maps the group names to GIDs and their member usernames. An attacker is able to cross reference all the information her with `/etc/passwd` 
