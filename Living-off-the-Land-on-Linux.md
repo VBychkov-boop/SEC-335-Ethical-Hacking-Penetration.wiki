@@ -113,3 +113,12 @@ What this reveaks: Firewall rules tells an attacker what traffic is allowed or b
 
 MITRE ATT&CK: T1518.001 - Software Discovery: Security Software discovery
 
+## 10. ARP Table
+
+Command: `arp -n`
+
+
+<img width="797" height="146" alt="image" src="https://github.com/user-attachments/assets/d0acf14d-bbd1-4d99-a8c0-953cdc7c2ca2" />
+
+
+What it reveals: The ARP cache lists any recently communicated hosts, such as IP addresses, MAC addresses, and interface. This would be able to give attackers a decent map of live hosts withing sending any packets, as the cache was already populated by normal traffic.
