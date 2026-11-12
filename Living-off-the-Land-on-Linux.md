@@ -1,6 +1,6 @@
 # Baseline Enumeration
 
-##1. Current users, groups, and privleges
+## 1. Current users, groups, and privleges
 
 command: `id`
 
@@ -72,4 +72,32 @@ Command `cat /etc/group`
 <img width="532" height="556" alt="image" src="https://github.com/user-attachments/assets/765693d6-3eee-48c3-9639-9cee99bc5d40" />
 
 
-What it reveals: `/etc/group` maps the group names to GIDs and their member usernames. An attacker is able to cross reference all the information her with `/etc/passwd` 
+What it reveals: `/etc/group` maps the group names to GIDs and their member usernames. An attacker is able to cross reference all the information with `/etc/passwd` in order to build a better picture of all account privileges.
+
+MITRE ATT&CK: T1069.001 Permission Groups Discovery: Local Groups
+
+
+## 7. Users in sudo Group
+
+Command:
+```
+grep -E "^sudo|^wheel|^admin" /etc/group
+getent group sudo
+```
+
+<img width="467" height="147" alt="image" src="https://github.com/user-attachments/assets/e197791c-4966-48d1-93e6-e604786e6e9c" />
+
+
+What this reveals: This reveals every account that has the potential to reach root via sudo. An attacker can target these account specifically for credential stuffing attacks, and compromising any of them can give full access to the system. 
+
+MITRE ATT&CK: T1068.001 Permission Groups Discovery: Local groups
+
+
+## 8. Network configuration
+
+Command: `ip addr show; ip route show; cat /etc/resolv.conf; cat /etc/hosts`
+
+<img width="895" height="343" alt="image" src="https://github.com/user-attachments/assets/05f78e1f-850c-4195-9337-8d998f26f213" />
+
+
+What this reveals: This output reveals all interface and their IP addresses. This also includes secondary IPs that could reach isolated network segments. It also shows the routing table,
