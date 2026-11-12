@@ -100,4 +100,16 @@ Command: `ip addr show; ip route show; cat /etc/resolv.conf; cat /etc/hosts`
 <img width="895" height="343" alt="image" src="https://github.com/user-attachments/assets/05f78e1f-850c-4195-9337-8d998f26f213" />
 
 
-What this reveals: This output reveals all interface and their IP addresses. This also includes secondary IPs that could reach isolated network segments. It also shows the routing table,
+What this reveals: This output reveals all interface and their IP addresses. This also includes secondary IPs that could reach isolated network segments. It also exposes the routing table. `etf/resolv.conf` exposes the internal DNS  servers, which can be targetable and reveal the internal domain name. This also reveals hostnames that do not appear in public DNS.
+
+MITRE ATT&CK: T1016 (System Network Configuration Discovery)
+
+## 9. Firewall Policies
+
+Command:
+
+
+What this reveaks: Firewall rules tells an attacker what traffic is allowed or blocked. An empty INPUT chain means no host based firewall is enforced and all ports are reachable. Ruleths at allow inbound traffic only from a specific management IP reveal the management infrastructure. Outbound rules, or lack thereof, confirm wether a reverse-shell C2 callback will be blocked. 
+
+MITRE ATT&CK: T1518.001 - Software Discovery: Security Software discovery
+
