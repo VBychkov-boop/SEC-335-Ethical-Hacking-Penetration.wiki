@@ -122,3 +122,57 @@ Command: `arp -n`
 
 
 What it reveals: The ARP cache lists any recently communicated hosts, such as IP addresses, MAC addresses, and interface. This would be able to give attackers a decent map of live hosts withing sending any packets, as the cache was already populated by normal traffic.
+
+
+## 11. SMB Sessions
+
+Command:
+
+```
+smbstatus
+ps aux | grep -iE "smb|nmb|winbind"
+ss -tnp | grep -E ":139|:445"
+
+
+Screenshot:
+
+
+What this reveals: `smbstatus` , if Samba is running, shows active SMB sessions including the remote client IP, username, which shares are currently open. This directly exposes credential usage patterns, which users access which shares. Ports 139/445 in the `ss` output confirms whether an SMB service is listening. In the case that it is, the host may be exploitable via EternalBlue or misconfiugred shares. An active session to another host reveals credentials that could be reuseable. 
+
+[MITE ATT&CK: T1049L System Network Connections Discovery and T1021.002 Remote Services: SMB/Windows Admin Shares](https://attack.mitre.org/techniques/T1021/002/) 
+
+## 12. System Information
+
+Command: ` uname -a; hostnamectl; cat /etc/os-release; lscpu; free -h`
+
+Screenshot; 
+
+What this reveals: `uname -a` provides the kernel version and build date, which attackers are able to cross references the build against any known and documented vulnerabilities to find any local privilege escalation exploits. `hostnamectl` and `/etc/os-release` reveal the exact distribution, version and variant and can narrow down known exploits. `lscpu` shows the architecture to select shellcode that fits. `free -h` shows available memory which can give the attacker more information about how large any payloads should be.
+
+[MITRE ATT&CK: T1082: System Information Discovery] (https://attack.mitre.org/techniques/T1082/)
+
+# Task 1  Threat Actor Tradecraft (Commands 13-32)
+
+## 13. Sudo Privileges / NOPASSWD Entires
+
+Command:
+
+```
+sudo -l 
+cat /etc/sudoers 2>/dev/null
+cat /etc/sudoers.d/* 2>/dev/null
+```
+
+
+Screenshot
+
+What this reveals: `sudo l` lists every command the current account can run with elevated privileges, including any `NOPASSWD` entries. 
+
+
+## 14. Logged in Users / Sessions / Login History
+
+Command: `who; w; last -n 20; sudo lastb -n 20`
+
+Screenshot
+
+What it reveals: 
