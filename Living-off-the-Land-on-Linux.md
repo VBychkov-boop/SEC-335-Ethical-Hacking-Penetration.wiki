@@ -132,7 +132,7 @@ Command:
 smbstatus
 ps aux | grep -iE "smb|nmb|winbind"
 ss -tnp | grep -E ":139|:445"
-
+```
 
 Screenshot:
 
