@@ -563,4 +563,15 @@ Purpose: This encodes sensititve file contents or malicious payloads in Base64, 
 Purpose: This uses awwk to parse structed files and etract high valud data, with this case, all accounts with UID 0.
 
 
+# Compression
+
+Used tar to compress
+
+<img width="826" height="75" alt="image" src="https://github.com/user-attachments/assets/93fe4e8e-2c83-4814-ab07-a4c6eecf17af" />
+
+
+also with zip:
+
+<img width="1119" height="721" alt="image" src="https://github.com/user-attachments/assets/5ae9f27d-3c58-477f-9669-bc403d064151" />
+
 
