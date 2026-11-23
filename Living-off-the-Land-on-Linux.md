@@ -1,5 +1,17 @@
 # Baseline Enumeration
 
+
+## Script
+
+<img width="1509" height="812" alt="image" src="https://github.com/user-attachments/assets/8252971d-dda1-4632-9d7f-b725691dc515" />
+
+<img width="1474" height="812" alt="image" src="https://github.com/user-attachments/assets/44e752c5-7c95-44cd-84f0-7c7f5c798d3d" />
+
+<img width="1459" height="812" alt="image" src="https://github.com/user-attachments/assets/e1d6da5b-5028-4d46-b8b9-6f45d7404279" />
+
+<img width="1481" height="776" alt="image" src="https://github.com/user-attachments/assets/b40624bd-e28f-4595-9ba9-ad2f02989023" />
+
+
 ## 1. Current users, groups, and privleges
 
 command: `id`
