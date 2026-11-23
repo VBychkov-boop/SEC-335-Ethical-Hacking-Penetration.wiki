@@ -163,16 +163,20 @@ cat /etc/sudoers 2>/dev/null
 cat /etc/sudoers.d/* 2>/dev/null
 ```
 
+<img width="1038" height="390" alt="image" src="https://github.com/user-attachments/assets/c6a6628a-6d87-4fb5-a875-8a5d4d624f3f" />
 
-Screenshot
 
-What this reveals: `sudo l` lists every command the current account can run with elevated privileges, including any `NOPASSWD` entries. 
+What this reveals: `sudo l` lists which commands the current user can run as root. the NOPASSWSD  entires are exploitable without knowint the root password.
+
+[MITRE ATT*CK: 51548.003 Sudo & Sudo caching](https://attack.mitre.org/techniques/T1548/003/)
 
 
 ## 14. Logged in Users / Sessions / Login History
 
-Command: `who; w; last -n 20; sudo lastb -n 20`
+Command: `who; w; last -n 20; sudo last -n 20`
 
-Screenshot
+<img width="1072" height="189" alt="image" src="https://github.com/user-attachments/assets/a61f54cd-eb90-43b3-84dd-82ca388d22db" />
 
-What it reveals: 
+What it reveals: This reveals who is watching right now, and who has been here before. Active sessions reveal if an admin is logged in, which could be dangerous for an attacker. Login history reveals patterns, as to which ones are regularly used, at what time, etc. Source IPs in login recoreds map out wjere admins connect from. giving pivot targets outside the current machine.
+
+[MITRE ATT&CK: T1033 System Owner/User Discovery](https://attack.mitre.org/techniques/T1033/)
