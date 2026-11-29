@@ -279,6 +279,13 @@ id       <span class="cm"># uid=1001(tcarpenter) gid=1001(tcarpenter) groups=100
 
 <hr>
 
+
+Deliverable
+
+<img width="807" height="207" alt="image" src="https://github.com/user-attachments/assets/dfa06061-f239-4fd2-baa9-2e24bbe7d629" />
+
+
+
 <!-- ══════════════════════════════════════════════
      PHASE 5 – VERIFY & CLEAN UP
 ══════════════════════════════════════════════ -->
