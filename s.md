@@ -235,6 +235,8 @@ id</code></pre>
 
 <hr>
 
+**[Video](https://drive.google.com/drive/folders/18qx5f64R563HwRH7wI5FwdajZ2TPTIbA?q=sharedwith:public%20parent:18qx5f64R563HwRH7wI5FwdajZ2TPTIbA)**
+
 <!-- ══════════════════════════════════════════════
      PHASE 4 – SSH CREDENTIAL REUSE
 ══════════════════════════════════════════════ -->
