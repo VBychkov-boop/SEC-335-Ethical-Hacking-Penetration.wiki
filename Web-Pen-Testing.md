@@ -145,3 +145,111 @@ Same as Finding 1 — unsanitized input concatenated into SQL queries. sqlmap au
 
 Full read access to all student PII including names, dates of birth, mobile numbers, email addresses, and **plaintext passwords**. An attacker could use these credentials to log in as any student, or use the emails and passwords in credential stuffing attacks against other services.
 
+
+## Finding 3 – Insecure Direct Object Reference (IDOR): Unauthenticated Application Status Enumeration
+
+
+---
+
+### Summary
+
+The `/track.php` endpoint allows anyone — with no login required — to query any student's application status by supplying a student ID. Student IDs follow a predictable sequential format (`CUTM00003`, `CUTM00004`, etc.), making full enumeration trivial.
+
+---
+
+### Steps
+
+**1. Discovered the endpoint**
+
+Clicked "Track Application" on the login page at `/index.php`. Loaded `/track.php` without authenticating — no session or cookie required.
+
+**2. Queried a known student ID**
+
+Entered `CUTM00003` (obtained from the sqlmap dump in Finding 2) and clicked Check Status:
+
+> Showing application status for: **CUTM00003**
+>
+> | Application No. | Status |
+> |---|---|
+> | CUTM00003 | Approved |
+
+<img width="1040" height="660" alt="image" src="https://github.com/user-attachments/assets/181f194d-0689-448b-8184-6c707fd4a709" />
+
+
+
+**3. Enumerated another student**
+
+Entered `CUTM00004`:
+
+Showing application status for: **CUTM00004**
+
+
+<img width="1029" height="616" alt="image" src="https://github.com/user-attachments/assets/433517db-c7b4-4394-923f-2915ff852c03" />
+
+**4. Confirmed unauthenticated access**
+
+Both queries succeeded with no session cookie — the endpoint is fully public. Any visitor can enumerate all student application statuses by iterating IDs from CUTM00003 upward.
+
+---
+
+### Root Cause
+
+The `/track.php` endpoint performs no authentication check before processing the request. It directly queries the database using the user-supplied ID with no session validation. The fix is to require authentication and verify the requesting user owns the queried record.
+
+---
+
+### Impact
+
+Any unauthenticated person on the internet can enumerate the application status of every student in the system. Combined with the predictable ID format, a simple script could extract the status of all 12+ students in seconds. This leaks sensitive admissions decisions (Approved, Rejected, Under Review) to unauthorized parties.
+
+
+## Finding 4 – Reflected Cross-Site Scripting (XSS)
+
+**Date:** 2026-11-29
+**Target:** `http://192.168.77.90/track.php`
+**Vulnerability:** Reflected XSS
+
+---
+
+### Summary
+
+The `appno` parameter on `/track.php` reflects user input directly into the HTML response without encoding or sanitization. Injecting a script tag causes arbitrary JavaScript to execute in the victim's browser in the context of the application's origin.
+
+---
+
+### Steps
+
+**1. Identified the reflection point**
+
+The Track Application page at `/track.php` takes user input and reflects it back in the response (e.g. "Showing application status for: CUTM00003"). This is a classic reflected XSS pattern.
+
+**2. Injected the XSS payload**
+
+Entered the following into the Application ID field and clicked Check Status:
+```
+<script>alert(document.domain)</script>
+```
+
+**3. Script executed**
+
+The page returned an alert box displaying:
+
+<img width="1163" height="520" alt="image" src="https://github.com/user-attachments/assets/3e4a978f-2592-4cb0-b964-6b80cd43fffc" />
+
+
+The URL confirmed the payload was passed as the `appno` GET parameter:
+```
+http://192.168.77.90/track.php?appno=<script>alert(document.domain)</script>
+```
+
+---
+
+### Root Cause
+
+The PHP page outputs the `appno` parameter value directly into the HTML without calling `htmlspecialchars()` or any other output encoding function. The fix is to escape all user-supplied output before rendering it in HTML.
+
+---
+
+### Impact
+
+An attacker can craft a malicious URL containing a JavaScript payload and send it to a victim. When the victim clicks the link, the script executes in their browser under the application's origin (`192.168.77.90`), enabling session cookie theft, credential harvesting, or redirection to malicious sites.
